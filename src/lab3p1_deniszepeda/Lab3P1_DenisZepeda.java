@@ -30,30 +30,54 @@ public class Lab3P1_DenisZepeda {
                 
                 int n = 0;
                 int r = 0;
-                
+                double fact = 1;
+                double fact2 = 1;
                 
                 System.out.println("Permutaciones");
-                System.out.println("Ingrese el valor de n");
-                n = entry.nextInt();
-                System.out.println("Ingrese el valor de r");
-                r = entry.nextInt();
-               
-                if (n<=0 || r<=0) {
-                    System.out.println("");
+                boolean vpermitidos = false;
+                while (vpermitidos==false) {                    
+                    System.out.println("Ingrese el valor de n");
+                    n = entry.nextInt();
+                    System.out.println("Ingrese el valor de r");
+                    r = entry.nextInt();
+                    
+                    if (n<r) {
+                        
+                    }
+                    if (n>=r&&n>0&&r>0) {
+                        vpermitidos=true;
+                    }else{
+                        System.out.println("Error n no puede ser menor que R, ingrese un numero que sea mayor a R");
+                    }
+                    System.out.println("Continuando"); 
+                    // factorial     
+                    while (n>r) {                        
+                        fact *= n; // factorial     
+                        n--; // factorial
+                        System.out.println(fact);
+                        fact2 *= r;
+                        r--;
+                        //System.out.println(fact2);                        
+                    }
+
                 }
+                
+                /* // factorial     
+                 // factorial         
+*/
                 
             }else{
                 if (opc==2) {
                     System.out.println("Valores comunes en Multiplicacion");
+                    
                 }else{
                     
                 }if (opc==3) {
-                    System.out.println("Triangulos Huecos");
+                    System.out.println("Triangulo Huecos");
                     System.out.println("Ingrese el tamano deseado para el triangulo vacio");
                     int trianvacio = entry.nextInt();
 
                     int filas = 1; 
-                    int filas2 = 1;
                     while (filas <= trianvacio) {
 
                         int contesp = filas;
@@ -71,14 +95,10 @@ public class Lab3P1_DenisZepeda {
                             }
                             col++;
                         }
-                        
-                        int contesp1 = filas2;
-                        while (contesp1 < trianvacio) {
-                            System.out.println(" ");
-                            contesp1--;
-                        }
 
-                        
+                       
+                        System.out.println(); 
+                        filas++;
                     }
                 }else{
                 
