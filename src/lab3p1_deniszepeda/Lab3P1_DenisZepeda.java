@@ -30,8 +30,9 @@ public class Lab3P1_DenisZepeda {
                 
                 int n = 0;
                 int r = 0;
-                double fact = 1;
-                double fact2 = 1;
+                int fact = 1;
+                int fact2 = 1;
+                int cont =1;
                 
                 System.out.println("Permutaciones");
                 boolean vpermitidos = false;
@@ -44,23 +45,24 @@ public class Lab3P1_DenisZepeda {
                     if (n<r) {
                         
                     }
-                    if (n>=r&&n>0&&r>0) {
+                    if (n>=r && n>0 && r>0) {
                         vpermitidos=true;
                     }else{
                         System.out.println("Error n no puede ser menor que R, ingrese un numero que sea mayor a R");
                     }
-                    System.out.println("Continuando"); 
-                    // factorial     
-                    while (n>r) {                        
-                        fact *= n; // factorial     
-                        n--; // factorial
-                        System.out.println(fact);
-                        fact2 *= r;
-                        r--;
-                        //System.out.println(fact2);                        
+                    while (cont<=n) {                        
+                        fact=fact*cont;
+                        cont++;                 
                     }
-
-                }
+                    cont=1;
+                    
+                    while (cont<=(n-r)) {                        
+                        fact2=fact2*cont;
+                        cont++;
+                    }
+                    int factotal=fact/fact2;
+                    System.out.println("Resultado de P("+n+","+r+")="+factotal);
+                }break;
                 
                 /* // factorial     
                  // factorial         
@@ -68,7 +70,31 @@ public class Lab3P1_DenisZepeda {
                 
             }else{
                 if (opc==2) {
-                    System.out.println("Valores comunes en Multiplicacion");
+                    boolean valoresp = false;
+                    while (valoresp==false) { 
+                        int cont=1;
+                        int resultado=0;
+                        System.out.println("Valores comunes en Multiplicacion");
+                        System.out.println("Ingrese el primer numero (1-12)");
+                        int n1= entry.nextInt();
+                        System.out.println("Ingrese el segundo numero (1-12)");
+                        int n2 = entry.nextInt();
+                        
+                        if (n1>=1 && n1<=12 && n2 >=1 && n2<=12) {
+                            valoresp=true;
+                        }else{
+                            System.out.println("porfavor ingrese un numero en el rango de [1-12]");
+                        }                  
+                        System.out.println("Numeros de la tabla"+n1+"encontrados en la tabla del "+n2);
+                        resultado=n1*cont;
+                        while (cont<=12) {                            
+                            if (resultado%n2==0) {
+                                System.out.println(+resultado+"_");
+                            }
+                        cont++;
+                        }
+                    }
+
                     
                 }else{
                     
@@ -99,9 +125,14 @@ public class Lab3P1_DenisZepeda {
                        
                         System.out.println(); 
                         filas++;
-                    }
+                    }break;
                 }else{
-                
+                    if (opc==4) {
+                        
+                        System.out.println("Usted esta saliendo del Codigo");
+                        System.out.println("Gracias por usar el menu");
+                        break;
+                }
                     }
                 }
              }   
